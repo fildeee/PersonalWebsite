@@ -67,9 +67,9 @@ function ChevronIcon({ direction, size = 20 }: { direction: 'left' | 'right' | '
   )
 }
 
-function LinkedinIcon() {
+function LinkedinIcon({ size = 24 }: { size?: number }) {
   return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
       <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
       <rect x="2" y="9" width="4" height="12" />
       <circle cx="4" cy="4" r="2" />
@@ -217,11 +217,22 @@ function App() {
       const isClickable = !!target.closest('a, button, [role="button"]')
       dot.classList.toggle('cursor-dot--pointer', isClickable)
     }
+    // Background/unfocused windows don't reliably receive mousemove until
+    // clicked, which left the dot stranded at its last position. mouseenter
+    // fires on entry regardless of focus, so use it to snap the dot to the
+    // cursor immediately; hide it on blur/leave so it's never shown stale.
+    const hideDot = () => { dot.style.opacity = '0' }
     window.addEventListener('mousemove', onMove)
     window.addEventListener('mouseover', onOver)
+    document.addEventListener('mouseenter', onMove)
+    document.addEventListener('mouseleave', hideDot)
+    window.addEventListener('blur', hideDot)
     return () => {
       window.removeEventListener('mousemove', onMove)
       window.removeEventListener('mouseover', onOver)
+      document.removeEventListener('mouseenter', onMove)
+      document.removeEventListener('mouseleave', hideDot)
+      window.removeEventListener('blur', hideDot)
     }
   }, [])
 
@@ -289,6 +300,20 @@ function App() {
                 {id}
               </a>
             ))}
+          </div>
+          <div className="nav-socials">
+            <span className="nav-social-wrap">
+              <a className="nav-social-link" href="https://linkedin.com/in/masroormuntasir" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                <LinkedinIcon size={20} />
+              </a>
+              <span className="copy-toast link-tooltip">LinkedIn</span>
+            </span>
+            <span className="nav-social-wrap">
+              <a className="nav-social-link" href="https://github.com/fildeee" target="_blank" rel="noreferrer" aria-label="GitHub">
+                <GithubIcon size={20} />
+              </a>
+              <span className="copy-toast link-tooltip">GitHub</span>
+            </span>
           </div>
         </div>
       </nav>
