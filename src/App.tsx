@@ -287,13 +287,13 @@ function App() {
   }, [])
 
   return (
-    <div className="site">
+    <div className="site" id="top">
       <div className="scroll-progress" style={{ transform: `scaleX(${progress})` }} />
       <div className="cursor-dot" ref={cursorRef} />
 
       <nav>
         <div className="nav-inner">
-          <span className="nav-logo">Masroor Muntasir</span>
+          <a href="#top" className="nav-logo" data-text="Masroor Muntasir">Masroor Muntasir</a>
           <div className="nav-links">
             {navItems.map((id) => (
               <a key={id} href={`#${id}`} className={active === id ? 'active' : ''}>
@@ -321,7 +321,7 @@ function App() {
       <div className="container">
       <div className="hero">
         <div className="hero-content">
-          <h1>Hi, I'm <span>Masroor</span>.<br />I build stuff.</h1>
+          <h1>Hi, I'm <span>Masroor</span><br />I build stuff</h1>
           <p>I'm a software engineer who loves tinkering with things, and most days I'm somewhere between a React component and a Python script trying to make something work.</p>
         </div>
         <div className="scroll-cue" aria-hidden="true">
