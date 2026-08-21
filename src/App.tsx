@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import './App.css'
 import sunrisePreview from './assets/SunrisePreview.mov'
 import gremlinPreview from './assets/gremlinpreview.mov'
+import walkASmilePreview from './assets/walkasmilepreview.png'
 import GremlinGrove from './components/GremlinGrove'
 
 function MailIcon() {
@@ -119,6 +120,14 @@ const projects = [
     stack: ['p5.js', 'TypeScript', 'Java (original)'],
     playable: true,
     video: gremlinPreview,
+  },
+  {
+    name: 'Walk a Smile',
+    desc: 'An event website for a charity walk supporting cerebral palsy research, built with sponsor, volunteer and donation info. Demo only, not built for a real event.',
+    stack: ['React', 'TypeScript', 'Vite'],
+    site: 'https://walkasmile.vercel.app/',
+    repo: 'https://github.com/fildeee/walk_a_smile',
+    image: walkASmilePreview,
   },
   {
     name: 'KirchhoffNet Toolbox',
@@ -393,12 +402,15 @@ function App() {
               >
                 {extendedProjects.map((project, i) => (
                   <div
-                    className={`project-card${project.video ? ' project-card--media' : ''}`}
+                    className={`project-card${project.video || project.image ? ' project-card--media' : ''}`}
                     key={`${project.name}-${i}`}
                     style={{ transitionDelay: `${i * 90}ms` }}
                   >
                     {project.video && (
                       <video className="project-video" src={project.video} autoPlay loop muted playsInline />
+                    )}
+                    {project.image && (
+                      <img className="project-image" src={project.image} alt="" />
                     )}
                     <div className="project-card-content">
                       <p className="project-name">{project.name}</p>
