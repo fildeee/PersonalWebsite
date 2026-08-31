@@ -115,19 +115,19 @@ const projects = [
     video: sunrisePreview,
   },
   {
-    name: 'Gremlin Grove',
-    desc: 'A dungeon crawler originally built in Java, ported to p5.js. Dodge gremlins, break bricks, and find the exit.',
-    stack: ['p5.js', 'TypeScript', 'Java (original)'],
-    playable: true,
-    video: gremlinPreview,
-  },
-  {
     name: 'Walk a Smile',
     desc: 'An event website for a charity walk supporting cerebral palsy research, built with sponsor, volunteer and donation info. Demo only, not built for a real event.',
     stack: ['React', 'TypeScript', 'Vite'],
     site: 'https://walkasmile.vercel.app/',
     repo: 'https://github.com/fildeee/walk_a_smile',
     image: walkASmilePreview,
+  },
+  {
+    name: 'Gremlin Grove',
+    desc: 'A dungeon crawler originally built in Java, ported to p5.js. Dodge gremlins, break bricks, and find the exit.',
+    stack: ['p5.js', 'TypeScript', 'Java (original)'],
+    playable: true,
+    video: gremlinPreview,
   },
   {
     name: 'KirchhoffNet Toolbox',
@@ -146,7 +146,7 @@ const projects = [
 const EMAIL = 'masroor.muntasir@gmail.com'
 
 function App() {
-  const [active, setActive] = useState('about')
+  const [active, setActive] = useState('')
   const [progress, setProgress] = useState(0)
   const [copied, setCopied] = useState(false)
   const [resumeJustClicked, setResumeJustClicked] = useState(false)
@@ -323,6 +323,23 @@ function App() {
               </a>
               <span className="copy-toast link-tooltip">GitHub</span>
             </span>
+            <span className="nav-social-wrap" onMouseLeave={() => setResumeJustClicked(false)}>
+              <a
+                className="nav-social-link"
+                href="/Masroor-Muntasir-Resume.pdf"
+                download
+                aria-label="Download resume"
+                onClick={() => {
+                  setResumeJustClicked(true)
+                  setResumeEverClicked(true)
+                }}
+              >
+                <DownloadIcon size={20} />
+              </a>
+              <span className="copy-toast link-tooltip">
+                {resumeJustClicked ? 'downloaded' : resumeEverClicked ? 'download resume again' : 'download resume'}
+              </span>
+            </span>
           </div>
         </div>
       </nav>
@@ -347,25 +364,6 @@ function App() {
               {skill}
             </span>
           ))}
-        </div>
-        <div className="project-links">
-          <span className="project-link-wrap" onMouseLeave={() => setResumeJustClicked(false)}>
-            <a
-              className="project-link"
-              href="/Masroor-Muntasir-Resume.pdf"
-              download
-              aria-label="Download resume"
-              onClick={() => {
-                setResumeJustClicked(true)
-                setResumeEverClicked(true)
-              }}
-            >
-              <DownloadIcon size={16} />
-            </a>
-            <span className="copy-toast link-tooltip">
-              {resumeJustClicked ? 'downloaded' : resumeEverClicked ? 'download resume again' : 'download resume'}
-            </span>
-          </span>
         </div>
       </section>
 
