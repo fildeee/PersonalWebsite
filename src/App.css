@@ -6,6 +6,7 @@ body {
   background: #0f0f0f;
   color: #e4e4e4;
   font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
 }
 
 .container { max-width: 1080px; margin: 0 auto; padding: 0 2rem; counter-reset: section; }
@@ -197,10 +198,18 @@ nav {
 @media (max-width: 640px) {
   .hero h1 { font-size: 40px; }
   .hero p { font-size: 17px; }
-  .nav-inner { padding: 1.5rem; }
-  .nav-logo { font-size: 15px; }
-  .nav-links { gap: 1rem; }
+  .nav-inner {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "logo socials" "links links";
+    row-gap: 1rem;
+    padding: 1.25rem 1.25rem;
+  }
+  .nav-logo { grid-area: logo; font-size: 14px; }
+  .nav-socials { grid-area: socials; gap: 0.75rem; }
+  .nav-links { grid-area: links; justify-self: stretch; justify-content: center; flex-wrap: wrap; gap: 0.75rem 1rem; }
   .nav-links a { font-size: 13px; }
+  .nav-social-wrap:last-child .copy-toast { left: auto; right: 0; transform: translate(0, -6px); }
+  .nav-social-wrap:last-child:hover .copy-toast { transform: translate(0, 0); }
 }
 
 @keyframes fade-up {
