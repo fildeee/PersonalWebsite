@@ -158,6 +158,7 @@ const featuredProjects: Project[] = [
     desc: 'Enter a tank, filter and fish to instantly check stocking level, filtration and compatibility across 300+ species. All calculation logic is pure, unit-tested TypeScript, separate from the UI.',
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vitest'],
     site: 'https://tankmates.vercel.app/',
+    repo: 'https://github.com/fildeee/tankmates',
     image: tankMatesPreview,
     cover: true,
   },
