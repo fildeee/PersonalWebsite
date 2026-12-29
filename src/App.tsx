@@ -1,76 +1,36 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import './App.css'
 import sunrisePreview from './assets/SunrisePreview.mov'
 import gremlinPreview from './assets/gremlinpreview.mov'
 import walkASmilePreview from './assets/walkasmilepreview.png'
-import GremlinGrove from './components/GremlinGrove'
+import tankMatesPreview from './assets/tankmatespreview.png'
 
-function MailIcon() {
-  return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-      <polyline points="22,6 12,13 2,6" />
-    </svg>
-  )
+const GremlinGrove = lazy(() => import('./components/GremlinGrove'))
+
+/* ---------- Icons ---------- */
+
+type IconProps = { size?: number }
+
+const iconBase = {
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 1.75,
+  strokeLinecap: 'round' as const,
+  strokeLinejoin: 'round' as const,
+  'aria-hidden': true,
 }
 
-function GithubIcon({ size = 24 }: { size?: number }) {
+function GithubIcon({ size = 18 }: IconProps) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+    <svg width={size} height={size} viewBox="0 0 24 24" {...iconBase}>
       <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
     </svg>
   )
 }
 
-function GlobeIcon({ size = 22 }: { size?: number }) {
+function LinkedinIcon({ size = 18 }: IconProps) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="12" cy="12" r="10" />
-      <line x1="2" y1="12" x2="22" y2="12" />
-      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-    </svg>
-  )
-}
-
-function DownloadIcon({ size = 22 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 3v12" />
-      <polyline points="7,10 12,15 17,10" />
-      <path d="M5 19h14" />
-    </svg>
-  )
-}
-
-function PlayIcon({ size = 16 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-      <polygon points="6,4 20,12 6,20" />
-    </svg>
-  )
-}
-
-function XIcon({ size = 18 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <line x1="5" y1="5" x2="19" y2="19" />
-      <line x1="19" y1="5" x2="5" y2="19" />
-    </svg>
-  )
-}
-
-function ChevronIcon({ direction, size = 20 }: { direction: 'left' | 'right' | 'down'; size?: number }) {
-  const points = direction === 'left' ? '15,6 9,12 15,18' : direction === 'right' ? '9,6 15,12 9,18' : '6,9 12,15 18,9'
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <polyline points={points} />
-    </svg>
-  )
-}
-
-function LinkedinIcon({ size = 24 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+    <svg width={size} height={size} viewBox="0 0 24 24" {...iconBase}>
       <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
       <rect x="2" y="9" width="4" height="12" />
       <circle cx="4" cy="4" r="2" />
@@ -78,45 +38,133 @@ function LinkedinIcon({ size = 24 }: { size?: number }) {
   )
 }
 
-const navItems = ['about', 'experience', 'projects', 'contact']
+function MailIcon({ size = 18 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" {...iconBase}>
+      <rect x="2" y="4" width="20" height="16" rx="2" />
+      <polyline points="22,6 12,13 2,6" />
+    </svg>
+  )
+}
 
-const skills = [
-  'React', 'TypeScript', 'JavaScript', 'Python', 'Django', 'Node.js',
-  'Firebase', 'Supabase', 'SQL', 'REST APIs', 'AWS', 'Git / CI/CD', 'OpenAI API',
+function DownloadIcon({ size = 16 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" {...iconBase}>
+      <path d="M12 3v12" />
+      <polyline points="7,10 12,15 17,10" />
+      <path d="M5 20h14" />
+    </svg>
+  )
+}
+
+function ArrowUpRightIcon({ size = 14 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" {...iconBase}>
+      <line x1="7" y1="17" x2="17" y2="7" />
+      <polyline points="7,7 17,7 17,17" />
+    </svg>
+  )
+}
+
+function PlayIcon({ size = 14 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" {...iconBase}>
+      <polygon points="7,4 19,12 7,20" />
+    </svg>
+  )
+}
+
+function XIcon({ size = 18 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" {...iconBase}>
+      <line x1="5" y1="5" x2="19" y2="19" />
+      <line x1="19" y1="5" x2="5" y2="19" />
+    </svg>
+  )
+}
+
+/* ---------- Content ---------- */
+
+const EMAIL = 'masroor.muntasir@gmail.com'
+const GITHUB = 'https://github.com/fildeee'
+const LINKEDIN = 'https://linkedin.com/in/masroormuntasir'
+const RESUME = '/Masroor-Muntasir-Resume.pdf'
+
+const navItems = [
+  { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'contact', label: 'Contact' },
 ]
 
 const experience = [
   {
-    role: 'Programming & Robotics Instructor',
-    date: 'Aug 2023 — present',
     company: 'Skill Samurai',
-    desc: "Designed and delivered programming and robotics workshops with a focus on software engineering best practices, analytical thinking and problem solving across a diverse range of ages and experience levels.",
+    role: 'Programming & Robotics Instructor',
+    location: 'Burwood, NSW',
+    date: 'Aug 2023 – Present',
+    points: [
+      'Teach Python, Java and C with an emphasis on software engineering best practices, analytical thinking and problem solving, across a wide range of ages and experience levels.',
+      'Design and deliver workshops in application development and robotics, adapting technical content for both technical and non-technical audiences.',
+    ],
   },
   {
+    company: 'IT Support Pals',
     role: 'Software Engineer / Consultant (Internship)',
-    date: 'Nov 2024 — Feb 2025',
-    company: 'IT Pals',
-    desc: 'Delivered a production web application across a 9 week sprint by working across the full stack in React, Node.js and Firebase within an Agile team of 5 engineers, contributing to code reviews, CI/CD processes and structured delivery.',
+    location: 'Chippendale, NSW',
+    date: 'Nov 2024 – Feb 2025',
+    points: [
+      'Delivered a production web application on time in a 9-week sprint, working across the full stack (React, Node.js, Firebase) in an Agile team of 5 engineers.',
+      'Contributed to code reviews and CI/CD, and kept stakeholders aligned through regular progress updates, turning client feedback into actionable requirements.',
+    ],
   },
   {
+    company: 'Asiga',
     role: 'Software Engineer (Capstone)',
-    date: 'Aug 2024 — Nov 2024',
-    company: 'ASIGA',
-    desc: "Developed algorithms for automatic support structure generation for 3D models across both STL and SLC file formats by researching Python 3D processing libraries and designing modular, reusable components.",
+    location: 'Alexandria, NSW',
+    date: 'Aug 2024 – Nov 2024',
+    points: [
+      'Developed algorithms for automatic support-structure generation for 3D models in STL and SLC formats, built as modular, reusable Python components.',
+      'Raised test coverage from 43% to 94% over 12 weeks by authoring end-to-end, unit and non-functional tests, with client feedback built directly into acceptance criteria.',
+    ],
   },
 ]
 
-const projects = [
+type Project = {
+  name: string
+  tagline: string
+  desc: string
+  stack: string[]
+  site?: string
+  repo?: string
+  playable?: boolean
+  video?: string
+  image?: string
+  cover?: boolean
+}
+
+const featuredProjects: Project[] = [
   {
     name: 'Sunrise',
-    desc: 'A conversation trainer, which helps people improve their eye contact and vocal projection by talking to avatars in different contexts.',
+    tagline: 'Conversation trainer',
+    desc: 'Helps people practise eye contact and vocal projection by speaking with avatars in realistic scenarios. Scores are stored per session so users can track their progress over time.',
     stack: ['React', 'Node.js', 'Firebase', 'CSS'],
     site: 'https://sunshineapplication.pages.dev/',
     video: sunrisePreview,
   },
   {
+    name: 'TankMates',
+    tagline: 'Aquarium stocking calculator',
+    desc: 'Enter a tank, filter and fish to instantly check stocking level, filtration and compatibility across 300+ species. All calculation logic is pure, unit-tested TypeScript, separate from the UI.',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vitest'],
+    site: 'https://tankmates.vercel.app/',
+    image: tankMatesPreview,
+    cover: true,
+  },
+  {
     name: 'Walk a Smile',
-    desc: 'An event website for a charity walk supporting cerebral palsy research, built with sponsor, volunteer and donation info. Demo only, not built for a real event.',
+    tagline: 'Charity event website',
+    desc: 'An event site for a charity walk supporting cerebral palsy research, with sponsor, volunteer and donation flows. Built as a design and engineering demo.',
     stack: ['React', 'TypeScript', 'Vite'],
     site: 'https://walkasmile.vercel.app/',
     repo: 'https://github.com/fildeee/walk_a_smile',
@@ -124,82 +172,66 @@ const projects = [
   },
   {
     name: 'Gremlin Grove',
-    desc: 'A dungeon crawler originally built in Java, ported to p5.js. Dodge gremlins, break bricks, and find the exit.',
-    stack: ['p5.js', 'TypeScript', 'Java (original)'],
+    tagline: 'Browser game',
+    desc: 'A dungeon crawler originally written in Java, ported to TypeScript and p5.js so it runs in the browser. Dodge gremlins, break bricks and find the exit.',
+    stack: ['TypeScript', 'p5.js', 'Java'],
     playable: true,
     video: gremlinPreview,
   },
+]
+
+const otherProjects: Project[] = [
   {
     name: 'KirchhoffNet Toolbox',
-    desc: 'A foundational platform for the research of KirchhoffNet neural networks, built around a physics-based device model. ',
-    stack: ['Python', 'PyTorch', 'SciPy', 'NumPy', 'Matplotlib'],
+    tagline: 'Research platform',
+    desc: 'A Python simulation toolbox for analogue KirchhoffNet neural networks, built around a physics-based device model, with automated benchmarking and evaluation pipelines.',
+    stack: ['Python', 'PyTorch', 'SciPy', 'NumPy'],
     repo: 'https://github.com/fildeee/KirchoffNetToolbox',
   },
   {
     name: 'DOLMA',
-    desc: 'An AI powered personal assistant with natural language calendar management, schedule optimisation and conflict resolution',
-    stack: ['Python', 'React', 'OpenAI API', 'REST APIs'],
+    tagline: 'AI personal assistant',
+    desc: 'Natural-language calendar management with schedule optimisation and conflict resolution, built on the OpenAI API. I owned the full system architecture.',
+    stack: ['Python', 'React', 'OpenAI API', 'REST'],
     repo: 'https://github.com/fildeee/ELEC5620_DOLMA',
   },
 ]
 
-const EMAIL = 'masroor.muntasir@gmail.com'
+const skillGroups = [
+  { label: 'Frontend', items: ['React', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Responsive design'] },
+  { label: 'Backend & data', items: ['Python', 'Django', 'Node.js', 'REST APIs', 'Firebase', 'Supabase', 'SQL', 'JWT'] },
+  { label: 'Testing & DevOps', items: ['TDD', 'CI/CD', 'Git', 'AWS', 'Agile', 'System design'] },
+  { label: 'AI', items: ['OpenAI API', 'LLM integration', 'Prompt engineering', 'Claude Code'] },
+]
+
+/* ---------- Components ---------- */
+
+function ProjectLinks({ project, onPlay }: { project: Project; onPlay: () => void }) {
+  if (!project.site && !project.repo && !project.playable) return null
+  return (
+    <div className="project-links">
+      {project.site && (
+        <a className="text-link" href={project.site} target="_blank" rel="noreferrer">
+          Live site <ArrowUpRightIcon />
+        </a>
+      )}
+      {project.repo && (
+        <a className="text-link" href={project.repo} target="_blank" rel="noreferrer">
+          Source <ArrowUpRightIcon />
+        </a>
+      )}
+      {project.playable && (
+        <button type="button" className="text-link" onClick={onPlay}>
+          Play in browser <PlayIcon />
+        </button>
+      )}
+    </div>
+  )
+}
 
 function App() {
   const [active, setActive] = useState('')
-  const [progress, setProgress] = useState(0)
-  const [copied, setCopied] = useState(false)
-  const [resumeJustClicked, setResumeJustClicked] = useState(false)
-  const [resumeEverClicked, setResumeEverClicked] = useState(false)
-  const [trackIndex, setTrackIndex] = useState(1)
-  const [trackTransition, setTrackTransition] = useState(true)
-  const [isSliding, setIsSliding] = useState(false)
   const [showGame, setShowGame] = useState(false)
-  const cursorRef = useRef<HTMLDivElement>(null)
-  const slideLockRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-
-  const extendedProjects = [projects[projects.length - 1], ...projects, projects[0]]
-  const activeProjectIndex = ((trackIndex - 1) % projects.length + projects.length) % projects.length
-
-  const goToSlide = (updater: (i: number) => number) => {
-    if (isSliding) return
-    setIsSliding(true)
-    setTrackIndex(updater)
-    // Safety net in case transitionend never fires (e.g. no-op transitions).
-    slideLockRef.current = setTimeout(() => setIsSliding(false), 550)
-  }
-
-  const prevProject = () => goToSlide((i) => i - 1)
-  const nextProject = () => goToSlide((i) => i + 1)
-
-  useEffect(() => () => {
-    if (slideLockRef.current) clearTimeout(slideLockRef.current)
-  }, [])
-
-  const handleTrackTransitionEnd = (e: React.TransitionEvent<HTMLDivElement>) => {
-    if (e.target !== e.currentTarget) return
-    if (trackIndex === extendedProjects.length - 1) {
-      setTrackTransition(false)
-      setTrackIndex(1)
-    } else if (trackIndex === 0) {
-      setTrackTransition(false)
-      setTrackIndex(projects.length)
-    }
-    if (slideLockRef.current) clearTimeout(slideLockRef.current)
-    setIsSliding(false)
-  }
-
-  useEffect(() => {
-    if (trackTransition) return
-    const raf = requestAnimationFrame(() => setTrackTransition(true))
-    return () => cancelAnimationFrame(raf)
-  }, [trackTransition])
-
-  useEffect(() => {
-    if (!copied) return
-    const timer = setTimeout(() => setCopied(false), 1600)
-    return () => clearTimeout(timer)
-  }, [copied])
 
   useEffect(() => {
     if (!showGame) return
@@ -215,46 +247,6 @@ function App() {
   }, [showGame])
 
   useEffect(() => {
-    const dot = cursorRef.current
-    if (!dot) return
-    const onMove = (e: MouseEvent) => {
-      dot.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`
-      dot.style.opacity = '1'
-    }
-    const onOver = (e: MouseEvent) => {
-      const target = e.target as HTMLElement
-      const isClickable = !!target.closest('a, button, [role="button"]')
-      dot.classList.toggle('cursor-dot--pointer', isClickable)
-    }
-    // Background/unfocused windows don't reliably receive mousemove until
-    // clicked, which left the dot stranded at its last position. mouseenter
-    // fires on entry regardless of focus, so use it to snap the dot to the
-    // cursor immediately; hide it on blur/leave so it's never shown stale.
-    const hideDot = () => { dot.style.opacity = '0' }
-    window.addEventListener('mousemove', onMove)
-    window.addEventListener('mouseover', onOver)
-    document.addEventListener('mouseenter', onMove)
-    document.addEventListener('mouseleave', hideDot)
-    window.addEventListener('blur', hideDot)
-    return () => {
-      window.removeEventListener('mousemove', onMove)
-      window.removeEventListener('mouseover', onOver)
-      document.removeEventListener('mouseenter', onMove)
-      document.removeEventListener('mouseleave', hideDot)
-      window.removeEventListener('blur', hideDot)
-    }
-  }, [])
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(EMAIL)
-      setCopied(true)
-    } catch {
-      // clipboard permission denied — nothing to fall back to
-    }
-  }
-
-  useEffect(() => {
     const revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -264,9 +256,9 @@ function App() {
           }
         })
       },
-      { threshold: 0.15 },
+      { threshold: 0.08 },
     )
-    document.querySelectorAll('section').forEach((el) => revealObserver.observe(el))
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el))
 
     const spyObserver = new IntersectionObserver(
       (entries) => {
@@ -274,228 +266,227 @@ function App() {
           if (entry.isIntersecting) setActive(entry.target.id)
         })
       },
-      { rootMargin: '-45% 0px -50% 0px', threshold: 0 },
+      { rootMargin: '-40% 0px -55% 0px', threshold: 0 },
     )
-    navItems.forEach((id) => {
+    navItems.forEach(({ id }) => {
       const el = document.getElementById(id)
       if (el) spyObserver.observe(el)
     })
 
-    const onScroll = () => {
-      const { scrollTop, scrollHeight, clientHeight } = document.documentElement
-      const max = scrollHeight - clientHeight
-      setProgress(max > 0 ? scrollTop / max : 0)
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-
     return () => {
       revealObserver.disconnect()
       spyObserver.disconnect()
-      window.removeEventListener('scroll', onScroll)
     }
   }, [])
 
   return (
     <div className="site" id="top">
-      <div className="scroll-progress" style={{ transform: `scaleX(${progress})` }} />
-      <div className="cursor-dot" ref={cursorRef} />
-
-      <nav>
+      <header className="nav">
         <div className="nav-inner">
-          <a href="#top" className="nav-logo" data-text="Masroor Muntasir">Masroor Muntasir</a>
-          <div className="nav-links">
-            {navItems.map((id) => (
+          <a href="#top" className="nav-logo">Masroor Muntasir</a>
+          <nav className="nav-links" aria-label="Primary">
+            {navItems.map(({ id, label }) => (
               <a key={id} href={`#${id}`} className={active === id ? 'active' : ''}>
-                {id}
+                {label}
               </a>
             ))}
+          </nav>
+          <a className="btn btn-small btn-secondary" href={RESUME} download>
+            Resume <DownloadIcon size={14} />
+          </a>
+        </div>
+      </header>
+
+      <main className="container">
+        {/* Hero */}
+        <section className="hero" aria-labelledby="hero-title">
+          <p className="status">
+            <span className="status-dot" aria-hidden="true" />
+            Open to graduate &amp; junior engineering roles
+          </p>
+          <h1 id="hero-title">
+            Software engineer building reliable, user-focused web products.
+          </h1>
+          <p className="hero-lede">
+            I'm Masroor, a Software Engineering (Honours) graduate from the University of Sydney.
+            I work across the full stack, from React and TypeScript on the front end to Python and Node.js
+            on the back end, and I care about well-tested code that ships on time.
+          </p>
+          <div className="hero-actions">
+            <a className="btn btn-primary" href="#projects">View my work</a>
+            <a className="btn btn-secondary" href={RESUME} download>
+              Download resume <DownloadIcon />
+            </a>
           </div>
-          <div className="nav-socials">
-            <span className="nav-social-wrap">
-              <a className="nav-social-link" href="https://linkedin.com/in/masroormuntasir" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-                <LinkedinIcon size={20} />
-              </a>
-              <span className="copy-toast link-tooltip">LinkedIn</span>
-            </span>
-            <span className="nav-social-wrap">
-              <a className="nav-social-link" href="https://github.com/fildeee" target="_blank" rel="noreferrer" aria-label="GitHub">
-                <GithubIcon size={20} />
-              </a>
-              <span className="copy-toast link-tooltip">GitHub</span>
-            </span>
-            <span className="nav-social-wrap" onMouseLeave={() => setResumeJustClicked(false)}>
-              <a
-                className="nav-social-link"
-                href="/Masroor-Muntasir-Resume.pdf"
-                download
-                aria-label="Download resume"
-                onClick={() => {
-                  setResumeJustClicked(true)
-                  setResumeEverClicked(true)
-                }}
-              >
-                <DownloadIcon size={20} />
-              </a>
-              <span className="copy-toast link-tooltip">
-                {resumeJustClicked ? 'downloaded' : resumeEverClicked ? 'download resume again' : 'download resume'}
-              </span>
-            </span>
+          <ul className="hero-meta">
+            <li>Sydney, Australia</li>
+            <li>Australian citizen</li>
+            <li>
+              <a href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub"><GithubIcon /></a>
+            </li>
+            <li>
+              <a href={LINKEDIN} target="_blank" rel="noreferrer" aria-label="LinkedIn"><LinkedinIcon /></a>
+            </li>
+            <li>
+              <a href={`mailto:${EMAIL}`} aria-label="Email"><MailIcon /></a>
+            </li>
+          </ul>
+        </section>
+
+        {/* Experience */}
+        <section id="experience" className="section reveal" aria-labelledby="experience-title">
+          <div className="section-head">
+            <h2 id="experience-title">Experience</h2>
           </div>
-        </div>
-      </nav>
+          <ol className="timeline">
+            {experience.map((job) => (
+              <li className="job" key={job.company}>
+                <div className="job-when">
+                  <span>{job.date}</span>
+                  <span className="muted">{job.location}</span>
+                </div>
+                <div className="job-body">
+                  <h3>
+                    {job.role} <span className="job-company">· {job.company}</span>
+                  </h3>
+                  <ul>
+                    {job.points.map((p) => <li key={p}>{p}</li>)}
+                  </ul>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-      <div className="container">
-      <div className="hero">
-        <div className="hero-content">
-          <h1>Hi, I'm <span>Masroor</span><br />I build stuff</h1>
-          <p>I'm a software engineer who loves tinkering with things, and most days I'm somewhere between a React component and a Python script trying to make something work.</p>
-        </div>
-        <div className="scroll-cue" aria-hidden="true">
-          <ChevronIcon direction="down" size={26} />
-        </div>
-      </div>
-
-      <section id="about">
-        <p className="section-label">about</p>
-        <p className="about-text">I graduated from the University of Sydney in January 2026 with Honours in Software Engineering, though most of what stuck came from actually building things and figuring out what makes them break. Outside of work, I like to train MMA, and mess around at the gym.</p>
-        <div className="skills">
-          {skills.map((skill, i) => (
-            <span className="skill-tag" key={skill} style={{ transitionDelay: `${i * 35}ms` }}>
-              {skill}
-            </span>
-          ))}
-        </div>
-      </section>
-
-      <section id="experience">
-        <p className="section-label">experience</p>
-        {experience.map((job, i) => (
-          <div className="exp-item" key={job.role} style={{ transitionDelay: `${i * 100}ms` }}>
-            <div className="exp-header">
-              <span className="exp-role">{job.role}</span>
-              <span className="exp-date">{job.date}</span>
-            </div>
-            <p className="exp-company">{job.company}</p>
-            <p className="exp-desc">{job.desc}</p>
-          </div>
-        ))}
-      </section>
-
-      <section id="projects">
-        <p className="section-label">projects</p>
-        <div className="projects-carousel">
-          <div className="carousel-stage">
-            <button type="button" className="carousel-arrow carousel-arrow--prev" onClick={prevProject} aria-label="Previous project">
-              <ChevronIcon direction="left" />
-            </button>
-
-            <div className="carousel-viewport">
-              <div
-                className="projects-track"
-                style={{
-                  transform: `translateX(-${trackIndex * 100}%)`,
-                  transition: trackTransition ? undefined : 'none',
-                }}
-                onTransitionEnd={handleTrackTransitionEnd}
-              >
-                {extendedProjects.map((project, i) => (
-                  <div
-                    className={`project-card${project.video || project.image ? ' project-card--media' : ''}`}
-                    key={`${project.name}-${i}`}
-                    style={{ transitionDelay: `${i * 90}ms` }}
-                  >
-                    {project.video && (
-                      <video className="project-video" src={project.video} autoPlay loop muted playsInline />
-                    )}
-                    {project.image && (
-                      <img className="project-image" src={project.image} alt="" />
-                    )}
-                    <div className="project-card-content">
-                      <p className="project-name">{project.name}</p>
-                      <p className="project-desc">{project.desc}</p>
-                      <div className="project-stack">
-                        {project.stack.map((tech) => (
-                          <span key={tech}>{tech}</span>
-                        ))}
-                      </div>
-                      {(project.site || project.repo || project.playable) && (
-                        <div className="project-links">
-                          {project.site && (
-                            <a className="project-link" href={project.site} target="_blank" rel="noreferrer" aria-label={`${project.name} website`}>
-                              <GlobeIcon size={16} />
-                            </a>
-                          )}
-                          {project.repo && (
-                            <a className="project-link" href={project.repo} target="_blank" rel="noreferrer" aria-label={`${project.name} on GitHub`}>
-                              <GithubIcon size={16} />
-                            </a>
-                          )}
-                          {project.playable && (
-                            <button type="button" className="project-link" onClick={() => setShowGame(true)} aria-label={`Play ${project.name}`}>
-                              <PlayIcon size={16} />
-                            </button>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <button type="button" className="carousel-arrow carousel-arrow--next" onClick={nextProject} aria-label="Next project">
-              <ChevronIcon direction="right" />
-            </button>
+        {/* Projects */}
+        <section id="projects" className="section reveal" aria-labelledby="projects-title">
+          <div className="section-head">
+            <h2 id="projects-title">Selected projects</h2>
+            <a className="text-link" href={GITHUB} target="_blank" rel="noreferrer">
+              More on GitHub <ArrowUpRightIcon />
+            </a>
           </div>
 
-          <div className="carousel-dots">
-            {projects.map((project, i) => (
-              <button
-                type="button"
-                key={project.name}
-                className={`carousel-dot${i === activeProjectIndex ? ' active' : ''}`}
-                onClick={() => goToSlide(() => i + 1)}
-                aria-label={`Go to ${project.name}`}
-              />
+          <div className="project-grid">
+            {featuredProjects.map((project) => (
+              <article className="project-card" key={project.name}>
+                <div className={`project-media${project.image && !project.cover ? ' project-media--image' : ''}`}>
+                  {project.video && (
+                    <video src={project.video} autoPlay loop muted playsInline preload="metadata" aria-hidden="true" />
+                  )}
+                  {project.image && <img src={project.image} alt={`${project.name} screenshot`} loading="lazy" />}
+                </div>
+                <div className="project-body">
+                  <p className="eyebrow">{project.tagline}</p>
+                  <h3>{project.name}</h3>
+                  <p className="project-desc">{project.desc}</p>
+                  <ul className="tags" aria-label="Tech stack">
+                    {project.stack.map((t) => <li key={t}>{t}</li>)}
+                  </ul>
+                  <ProjectLinks project={project} onPlay={() => setShowGame(true)} />
+                </div>
+              </article>
             ))}
           </div>
-        </div>
-      </section>
 
-      <section id="contact">
-        <p className="section-label">contact</p>
-        <p className="contact-text">Always happy to talk about a project, work, or anything really. Reach out any time.</p>
-        <div className="contact-links">
-          <span className="contact-link-wrap">
-            <button type="button" className="contact-link" onClick={handleCopyEmail} aria-label="Copy email address">
-              <MailIcon />
-            </button>
-            <span className={`copy-toast${copied ? ' show' : ''}`}>copied</span>
-          </span>
-          <a className="contact-link" href="https://github.com/fildeee" target="_blank" aria-label="GitHub">
-            <GithubIcon />
-          </a>
-          <a className="contact-link" href="https://linkedin.com/in/masroormuntasir" target="_blank" aria-label="LinkedIn">
-            <LinkedinIcon />
-          </a>
-        </div>
-      </section>
+          <div className="other-projects">
+            {otherProjects.map((project) => (
+              <article className="other-project" key={project.name}>
+                <div>
+                  <p className="eyebrow">{project.tagline}</p>
+                  <h3>{project.name}</h3>
+                  <p className="project-desc">{project.desc}</p>
+                  <ul className="tags" aria-label="Tech stack">
+                    {project.stack.map((t) => <li key={t}>{t}</li>)}
+                  </ul>
+                </div>
+                <ProjectLinks project={project} onPlay={() => setShowGame(true)} />
+              </article>
+            ))}
+          </div>
+        </section>
 
-      </div>
+        {/* Skills & education */}
+        <section id="skills" className="section reveal" aria-labelledby="skills-title">
+          <div className="section-head">
+            <h2 id="skills-title">Skills &amp; education</h2>
+          </div>
+          <div className="skills-layout">
+            <dl className="skill-groups">
+              {skillGroups.map((g) => (
+                <div className="skill-group" key={g.label}>
+                  <dt>{g.label}</dt>
+                  <dd>
+                    <ul className="tags">
+                      {g.items.map((s) => <li key={s}>{s}</li>)}
+                    </ul>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <aside className="education">
+              <p className="eyebrow">Education</p>
+              <h3>The University of Sydney</h3>
+              <p>Bachelor of Engineering (Honours), Software Engineering</p>
+              <p className="muted">Honours Class II, Division 1 (Distinction) · Graduated Jan 2026</p>
+              <p className="education-note">
+                Outside of work I train MMA and spend time at the gym. I like the discipline,
+                and it carries over to how I approach engineering problems.
+              </p>
+            </aside>
+          </div>
+        </section>
 
-      <footer>
+        {/* Contact */}
+        <section id="contact" className="section contact reveal" aria-labelledby="contact-title">
+          <h2 id="contact-title">Let's work together</h2>
+          <p>
+            I'm currently looking for graduate and junior software engineering roles in Sydney or remote.
+            If you think I'd be a good fit for your team, I'd love to hear from you.
+          </p>
+          <div className="contact-actions">
+            <a className="btn btn-primary" href={`mailto:${EMAIL}`}>
+              <MailIcon /> {EMAIL}
+            </a>
+          </div>
+          <div className="contact-socials">
+            <a className="btn btn-secondary" href={LINKEDIN} target="_blank" rel="noreferrer">
+              <LinkedinIcon size={16} /> LinkedIn
+            </a>
+            <a className="btn btn-secondary" href={GITHUB} target="_blank" rel="noreferrer">
+              <GithubIcon size={16} /> GitHub
+            </a>
+            <a className="btn btn-secondary" href={RESUME} download>
+              <DownloadIcon /> Resume
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
         <div className="footer-inner">
-          <p>designed & built by masroor | 2026</p>
+          <p>© 2026 Masroor Muntasir</p>
         </div>
       </footer>
 
       {showGame && (
         <div className="game-modal-overlay" onClick={() => setShowGame(false)}>
-          <div className="game-modal" onClick={(e) => e.stopPropagation()}>
-            <button type="button" className="game-modal-close" onClick={() => setShowGame(false)} aria-label="Close game">
-              <XIcon />
-            </button>
-            <GremlinGrove />
+          <div
+            className="game-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Gremlin Grove"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="game-modal-head">
+              <span>Gremlin Grove</span>
+              <button type="button" className="icon-btn" onClick={() => setShowGame(false)} aria-label="Close game">
+                <XIcon />
+              </button>
+            </div>
+            <Suspense fallback={<div className="gremlin-grove-canvas game-loading">Loading…</div>}>
+              <GremlinGrove />
+            </Suspense>
           </div>
         </div>
       )}
