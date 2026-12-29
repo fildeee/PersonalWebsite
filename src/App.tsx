@@ -306,7 +306,7 @@ function App() {
             Open to graduate &amp; junior engineering roles
           </p>
           <h1 id="hero-title">
-            Software engineer building reliable, user-focused web products.
+            Software engineer building reliable, <span className="nowrap">user-focused</span> web products.
           </h1>
           <p className="hero-lede">
             I'm Masroor, a Software Engineering (Honours) graduate from the University of Sydney.
@@ -315,9 +315,7 @@ function App() {
           </p>
           <div className="hero-actions">
             <a className="btn btn-primary" href="#projects">View my work</a>
-            <a className="btn btn-secondary" href={RESUME} download>
-              Download resume <DownloadIcon />
-            </a>
+            <a className="btn btn-secondary" href="#contact">Get in touch</a>
           </div>
           <ul className="hero-meta">
             <li>Sydney, Australia</li>

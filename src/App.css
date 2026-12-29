@@ -7,6 +7,7 @@
 }
 
 .muted { color: var(--muted); }
+.nowrap { white-space: nowrap; }
 
 /* ---------- Nav ---------- */
 
@@ -114,7 +115,7 @@
 
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tags li {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--text);
   background: var(--surface-2);
@@ -163,7 +164,8 @@
   font-weight: 600;
   letter-spacing: -0.035em;
   line-height: 1.08;
-  max-width: 17ch;
+  max-width: 20ch;
+  text-wrap: balance;
   margin-bottom: 1.5rem;
 }
 .hero-lede {
@@ -305,7 +307,7 @@
 }
 .project-body h3,
 .other-project h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
-.project-desc { font-size: 14.5px; line-height: 1.6; margin-bottom: 1.25rem; }
+.project-desc { font-size: 15px; line-height: 1.6; margin-bottom: 1.25rem; }
 .project-body .tags { margin-bottom: 1.25rem; }
 .project-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: auto; }
 
@@ -358,7 +360,7 @@
   box-shadow: var(--shadow-sm);
 }
 .education h3 { font-size: 1.15rem; margin-bottom: 0.35rem; }
-.education p { font-size: 14.5px; }
+.education p:not(.eyebrow) { font-size: 15px; }
 .education .muted { margin-top: 0.35rem; font-size: 14px; }
 .education-note {
   margin-top: 1.25rem;
